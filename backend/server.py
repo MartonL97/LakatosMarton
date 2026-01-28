@@ -97,7 +97,8 @@ async def get_contact_requests():
     Get all contact requests (for admin purposes)
     """
     try:
-        requests = await db.contact_requests.find().sort("created_at", -1).to_list(100)
+        # Exclude MongoDB's _id field to avoid ObjectId serialization issues
+        requests = await db.contact_requests.find({}, {"_id": 0}).sort("created_at", -1).to_list(100)
         return {"success": True, "requests": requests}
     except Exception as e:
         logger.error(f"Error fetching contact requests: {str(e)}")
