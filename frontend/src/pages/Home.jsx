@@ -8,7 +8,11 @@ import { Input } from '../components/ui/input';
 import { Textarea } from '../components/ui/textarea';
 import { Card, CardContent, CardHeader, CardTitle } from '../components/ui/card';
 import { toast } from '../hooks/use-toast';
-import { profileData, skillsData, projectsData, submitContactForm } from '../mock';
+import { profileData, skillsData, projectsData } from '../mock';
+import axios from 'axios';
+
+const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
+const API = `${BACKEND_URL}/api`;
 
 const AnimatedSection = ({ children, delay = 0 }) => {
   const ref = React.useRef(null);
