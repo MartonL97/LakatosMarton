@@ -181,23 +181,9 @@ const Home = () => {
                 {profileData.name}
               </motion.h1>
               
-              <div className="text-2xl md:text-3xl font-light text-cyan-400 h-20">
-                <TypeAnimation
-                  sequence={[
-                    '.NET Software Developer',
-                    2000,
-                    'Full Stack Developer',
-                    2000,
-                    'DevOps Engineer',
-                    2000,
-                    'Team Leader',
-                    2000,
-                  ]}
-                  wrapper="span"
-                  speed={50}
-                  repeat={Infinity}
-                />
-              </div>
+              <h2 className="text-2xl md:text-3xl font-light text-cyan-400">
+                Software Engineer
+              </h2>
             </div>
             
             <motion.p
