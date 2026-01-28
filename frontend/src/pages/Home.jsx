@@ -516,7 +516,7 @@ const Home = () => {
                 whileInView={{ opacity: 1 }}
                 transition={{ duration: 0.6 }}
               >
-                © 2025 {profileData.name}. Passionate about building great software.
+                © 2025 {profileData.name}. All rights reserved.
               </motion.p>
               <motion.div
                 className="flex gap-4"
