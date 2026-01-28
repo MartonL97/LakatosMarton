@@ -118,18 +118,19 @@ const Home = () => {
     setIsSubmitting(true);
 
     try {
-      const result = await submitContactForm(formData);
-      if (result.success) {
+      const response = await axios.post(`${API}/contact`, formData);
+      if (response.data.success) {
         toast({
           title: "Success!",
-          description: result.message,
+          description: response.data.message,
         });
         setFormData({ name: '', email: '', subject: '', message: '' });
       }
     } catch (error) {
+      console.error('Contact form error:', error);
       toast({
         title: "Error",
-        description: "Something went wrong. Please try again.",
+        description: error.response?.data?.detail || "Something went wrong. Please try again.",
         variant: "destructive"
       });
     } finally {
