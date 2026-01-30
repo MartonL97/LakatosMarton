@@ -3,11 +3,17 @@ import os
 from email.mime.text import MIMEText
 from email.mime.multipart import MIMEMultipart
 import logging
+from dotenv import load_dotenv
+from pathlib import Path
 
 logger = logging.getLogger(__name__)
 
 class EmailService:
     def __init__(self):
+        # Load environment variables if not already loaded
+        ROOT_DIR = Path(__file__).parent
+        load_dotenv(ROOT_DIR / '.env')
+        
         self.smtp_host = os.environ.get('SMTP_HOST', 'smtp.gmail.com')
         self.smtp_port = int(os.environ.get('SMTP_PORT', 587))
         self.smtp_username = os.environ.get('SMTP_USERNAME')
