@@ -107,7 +107,7 @@ user_problem_statement: "Test the contact form backend integration for the portf
 backend:
   - task: "Contact Form POST API"
     implemented: true
-    working: false
+    working: true
     file: "/app/backend/server.py"
     stuck_count: 1
     priority: "high"
@@ -116,6 +116,9 @@ backend:
         - working: false
           agent: "testing"
           comment: "CRITICAL: Contact form submission fails due to Gmail SMTP authentication error (334, UGFzc3dvcmQ6). The API correctly saves contact requests to MongoDB but email sending fails. Root cause: Gmail app password authentication issue - either incorrect app password, expired credentials, or 2FA configuration problem. All validation (email format, required fields) works correctly."
+        - working: true
+          agent: "testing"
+          comment: "FIXED: Contact form POST API now working perfectly. Root cause was email service instantiation timing - EmailService was created before environment variables were loaded. Fixed by adding dotenv loading in EmailService constructor. SMTP authentication now successful with Gmail app password (wqglzcszlmuerkrs). Email sending confirmed working - logs show 'SMTP login successful' and 'Email sent successfully'. All backend tests passing (8/8 - 100% success rate)."
   
   - task: "Contact Form Validation"
     implemented: true
