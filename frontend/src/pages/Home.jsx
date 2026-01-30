@@ -267,6 +267,7 @@ const Home = () => {
                 src={profileData.photo}
                 alt={profileData.name}
                 className="relative w-80 h-80 md:w-96 md:h-96 object-cover rounded-lg shadow-2xl"
+                style={{ objectPosition: 'center 20%' }}
                 whileHover={{ scale: 1.05 }}
                 transition={{ type: "spring", stiffness: 300 }}
               />
