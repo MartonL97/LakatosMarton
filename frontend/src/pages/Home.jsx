@@ -161,6 +161,72 @@ const Home = () => {
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950 relative overflow-hidden">
+      {/* Navigation Bar */}
+      <motion.nav
+        className="fixed top-0 left-0 right-0 z-50 bg-slate-950/80 backdrop-blur-md border-b border-slate-800/50"
+        initial={{ y: -100 }}
+        animate={{ y: 0 }}
+        transition={{ duration: 0.5 }}
+      >
+        <div className="max-w-7xl mx-auto px-6 py-4">
+          <div className="flex items-center justify-between">
+            {/* Logo/Name */}
+            <motion.div
+              className="text-2xl font-bold text-white cursor-pointer"
+              whileHover={{ scale: 1.05 }}
+              onClick={() => scrollToSection('#home')}
+            >
+              <span className="text-cyan-400">ML</span>
+            </motion.div>
+
+            {/* Desktop Navigation */}
+            <div className="hidden md:flex items-center gap-8">
+              {navLinks.map((link) => (
+                <motion.button
+                  key={link.name}
+                  onClick={() => scrollToSection(link.href)}
+                  className="text-slate-300 hover:text-cyan-400 transition-colors text-sm font-medium"
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                >
+                  {link.name}
+                </motion.button>
+              ))}
+            </div>
+
+            {/* Mobile Menu Button */}
+            <motion.button
+              className="md:hidden text-white"
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              whileTap={{ scale: 0.9 }}
+            >
+              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            </motion.button>
+          </div>
+
+          {/* Mobile Menu */}
+          {mobileMenuOpen && (
+            <motion.div
+              className="md:hidden mt-4 pb-4 space-y-4"
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: 'auto' }}
+              exit={{ opacity: 0, height: 0 }}
+            >
+              {navLinks.map((link) => (
+                <motion.button
+                  key={link.name}
+                  onClick={() => scrollToSection(link.href)}
+                  className="block w-full text-left text-slate-300 hover:text-cyan-400 transition-colors text-sm font-medium py-2"
+                  whileHover={{ x: 10 }}
+                >
+                  {link.name}
+                </motion.button>
+              ))}
+            </motion.div>
+          )}
+        </div>
+      </motion.nav>
+
       {/* Animated background particles */}
       <div className="fixed inset-0 overflow-hidden pointer-events-none">
         {[...Array(20)].map((_, i) => (
@@ -185,7 +251,7 @@ const Home = () => {
       </div>
 
       {/* Hero Section */}
-      <section className="min-h-screen flex items-center justify-center px-6 py-20 relative">
+      <section id="home" className="min-h-screen flex items-center justify-center px-6 py-20 relative pt-24">
         <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
           <motion.div
             className="space-y-6 order-2 md:order-1"
