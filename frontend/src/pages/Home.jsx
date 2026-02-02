@@ -546,7 +546,7 @@ const Home = () => {
       </section>
 
       {/* Projects Section */}
-      <section className="py-20 px-6 bg-slate-950/50 relative">
+      <section id="projects" className="py-20 px-6 bg-slate-950/50 relative">
         <AnimatedSection>
           <div className="max-w-4xl mx-auto text-center">
             <motion.h2
