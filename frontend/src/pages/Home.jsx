@@ -617,7 +617,7 @@ const Home = () => {
                 whileInView={{ opacity: 1 }}
                 transition={{ delay: 0.2, duration: 0.6 }}
               >
-                Have a project in mind? Let's discuss how we can work together.
+                Have a project in mind? Let&apos;s discuss how we can work together.
               </motion.p>
             </div>
           </AnimatedSection>
