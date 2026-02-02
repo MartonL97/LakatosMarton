@@ -5,6 +5,9 @@ export const profileData = {
   title: ".NET Software Developer",
   description: "Passionate software developer with extensive experience across frontend, backend, DevOps, testing, and team leadership. Specialized in building robust, scalable applications using modern technologies and best practices.",
   photo: "https://customer-assets.emergentagent.com/job_b62aaac1-cb6b-49d3-b543-a4af71945363/artifacts/qdirpxgi_Wedding%20-%20Marton%20%26%20Krisztina-43.jpg",
+  phone: "+40765664644",
+  email: "m.marci56@yahoo.com",
+  cvUrl: "https://customer-assets.emergentagent.com/job_b62aaac1-cb6b-49d3-b543-a4af71945363/artifacts/mz61u2gu_Marton%20Lakatos_CV.pdf",
   socialLinks: {
     github: "https://github.com/MartonL97",
     linkedin: "https://www.linkedin.com/in/lakatos-marton-674981162/"
