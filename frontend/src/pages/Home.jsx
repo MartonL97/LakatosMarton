@@ -306,6 +306,162 @@ const Home = () => {
         </div>
       </section>
 
+      {/* CV Download & Contact Info Section */}
+      <section className="py-20 px-6 bg-slate-950/50 relative">
+        <div className="max-w-4xl mx-auto">
+          <AnimatedSection>
+            <div className="text-center mb-12">
+              <motion.h2
+                className="text-4xl md:text-5xl font-bold text-white mb-4"
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6 }}
+              >
+                Get My CV
+              </motion.h2>
+              <motion.div
+                className="w-24 h-1 bg-cyan-400 mx-auto mb-6"
+                initial={{ width: 0 }}
+                whileInView={{ width: 96 }}
+                transition={{ duration: 0.8 }}
+              />
+              <motion.p
+                className="text-lg text-slate-300 mb-8"
+                initial={{ opacity: 0 }}
+                whileInView={{ opacity: 1 }}
+                transition={{ delay: 0.2, duration: 0.6 }}
+              >
+                Download my complete CV or reach out directly
+              </motion.p>
+            </div>
+          </AnimatedSection>
+
+          <div className="grid md:grid-cols-2 gap-6">
+            {/* CV Download Card */}
+            <AnimatedSection delay={0.2}>
+              <Card className="bg-slate-900/50 border-slate-800 backdrop-blur-sm hover:border-cyan-400/50 transition-all duration-300 h-full">
+                <CardContent className="pt-6 flex flex-col items-center justify-center text-center p-8">
+                  <motion.div
+                    className="mb-6 p-6 bg-cyan-500/10 rounded-full"
+                    whileHover={{ scale: 1.1, rotate: 5 }}
+                    transition={{ type: "spring", stiffness: 300 }}
+                  >
+                    <Download className="w-12 h-12 text-cyan-400" />
+                  </motion.div>
+                  <h3 className="text-2xl font-bold text-white mb-4">Download CV</h3>
+                  <p className="text-slate-300 mb-6">
+                    Get my full professional resume with detailed experience and qualifications
+                  </p>
+                  <motion.div
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.95 }}
+                  >
+                    <Button
+                      onClick={() => window.open(profileData.cvUrl, '_blank')}
+                      size="lg"
+                      className="bg-cyan-500 text-slate-950 hover:bg-cyan-400 transition-all duration-300"
+                    >
+                      <Download className="mr-2 h-5 w-5" />
+                      Download PDF
+                    </Button>
+                  </motion.div>
+                </CardContent>
+              </Card>
+            </AnimatedSection>
+
+            {/* Contact Details Card */}
+            <AnimatedSection delay={0.3}>
+              <Card className="bg-slate-900/50 border-slate-800 backdrop-blur-sm hover:border-cyan-400/50 transition-all duration-300 h-full">
+                <CardContent className="pt-6 p-8">
+                  <h3 className="text-2xl font-bold text-white mb-6 text-center">Contact Details</h3>
+                  <div className="space-y-6">
+                    {/* Phone */}
+                    <motion.div
+                      className="flex items-center gap-4 p-4 bg-slate-800/30 rounded-lg hover:bg-slate-800/50 transition-colors"
+                      whileHover={{ x: 5 }}
+                    >
+                      <div className="p-3 bg-cyan-500/10 rounded-lg">
+                        <Phone className="w-6 h-6 text-cyan-400" />
+                      </div>
+                      <div>
+                        <p className="text-sm text-slate-400 mb-1">Phone</p>
+                        <a
+                          href={`tel:${profileData.phone}`}
+                          className="text-white hover:text-cyan-400 transition-colors font-medium"
+                        >
+                          {profileData.phone}
+                        </a>
+                      </div>
+                    </motion.div>
+
+                    {/* Email */}
+                    <motion.div
+                      className="flex items-center gap-4 p-4 bg-slate-800/30 rounded-lg hover:bg-slate-800/50 transition-colors"
+                      whileHover={{ x: 5 }}
+                    >
+                      <div className="p-3 bg-cyan-500/10 rounded-lg">
+                        <Mail className="w-6 h-6 text-cyan-400" />
+                      </div>
+                      <div>
+                        <p className="text-sm text-slate-400 mb-1">Email</p>
+                        <a
+                          href={`mailto:${profileData.email}`}
+                          className="text-white hover:text-cyan-400 transition-colors font-medium break-all"
+                        >
+                          {profileData.email}
+                        </a>
+                      </div>
+                    </motion.div>
+
+                    {/* LinkedIn */}
+                    <motion.div
+                      className="flex items-center gap-4 p-4 bg-slate-800/30 rounded-lg hover:bg-slate-800/50 transition-colors"
+                      whileHover={{ x: 5 }}
+                    >
+                      <div className="p-3 bg-cyan-500/10 rounded-lg">
+                        <Linkedin className="w-6 h-6 text-cyan-400" />
+                      </div>
+                      <div>
+                        <p className="text-sm text-slate-400 mb-1">LinkedIn</p>
+                        <a
+                          href={profileData.socialLinks.linkedin}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-white hover:text-cyan-400 transition-colors font-medium"
+                        >
+                          View Profile
+                        </a>
+                      </div>
+                    </motion.div>
+
+                    {/* GitHub */}
+                    <motion.div
+                      className="flex items-center gap-4 p-4 bg-slate-800/30 rounded-lg hover:bg-slate-800/50 transition-colors"
+                      whileHover={{ x: 5 }}
+                    >
+                      <div className="p-3 bg-cyan-500/10 rounded-lg">
+                        <Github className="w-6 h-6 text-cyan-400" />
+                      </div>
+                      <div>
+                        <p className="text-sm text-slate-400 mb-1">GitHub</p>
+                        <a
+                          href={profileData.socialLinks.github}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-white hover:text-cyan-400 transition-colors font-medium"
+                        >
+                          View Repositories
+                        </a>
+                      </div>
+                    </motion.div>
+                  </div>
+                </CardContent>
+              </Card>
+            </AnimatedSection>
+          </div>
+        </div>
+      </section>
+
       {/* Projects Section */}
       <section className="py-20 px-6 bg-slate-950/50 relative">
         <AnimatedSection>
