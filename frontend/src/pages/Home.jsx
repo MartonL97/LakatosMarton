@@ -360,7 +360,7 @@ const Home = () => {
       </section>
 
       {/* Skills Section */}
-      <section className="py-20 px-6 relative">
+      <section id="skills" className="py-20 px-6 relative">
         <div className="max-w-6xl mx-auto">
           <AnimatedSection>
             <div className="text-center mb-16">
