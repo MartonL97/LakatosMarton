@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { motion, useAnimation, useScroll, useTransform } from 'framer-motion';
 import { useInView } from 'framer-motion';
 import { TypeAnimation } from 'react-type-animation';
-import { Github, Linkedin, Mail, Send, ExternalLink, Code, Database, Server, TestTube, Users, Download, Phone } from 'lucide-react';
+import { Github, Linkedin, Mail, Send, ExternalLink, Code, Database, Server, TestTube, Users, Download, Phone, Menu, X } from 'lucide-react';
 import { Button } from '../components/ui/button';
 import { Input } from '../components/ui/input';
 import { Textarea } from '../components/ui/textarea';
