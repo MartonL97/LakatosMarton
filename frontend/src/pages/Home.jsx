@@ -390,7 +390,7 @@ const Home = () => {
       </section>
 
       {/* CV Download & Contact Info Section */}
-      <section className="py-20 px-6 bg-slate-950/50 relative">
+      <section id="cv" className="py-20 px-6 bg-slate-950/50 relative">
         <div className="max-w-4xl mx-auto">
           <AnimatedSection>
             <div className="text-center mb-12">
